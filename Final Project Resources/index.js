@@ -52,4 +52,28 @@ function displayMovies(movies){
 
 moviesGrid.innerHTML = movieResults;
 
+
+//Sort Movies
+
+sortSelect.addEventListener('change', (e) => {
+    sortMovies(e.target.value)
+});
+
+function sortMovies(sortType) {
+    let sortedMovies = [...currentMovies];
+
+    if (sortType ==='a-z') {
+        sortedMovies.sort((a, b) => a.Title.localCompare(b.Title));
+    } else if (sortType === 'z-a') {
+        sortedMovies.sort((a, b) => b.Title.localCompare(a.Title));
+    }else if (sortType === 'newest') {
+        sortedMovies.sort((a, b) => Number(b.Year) - Number(a.Year));
+    } else if (sortType === 'oldest') {
+        sortedMovies.sort((a, b) => Number(a.Year) - Number(b.Year));
+    }
+
+    displayMovies(sortedMovies);
+
+}
+
 }
