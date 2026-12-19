@@ -28,9 +28,9 @@ async function fetchMovies(searchTerm) {
         currentMovies = data.Search;
         resultsInfo.textContent = `Showing: ${searchTerm}`;
         sortSelect.value = 'default';
-        displayMovies(movie.Title);
+        displayMovies(currentMovies);
     } else {
-        resultsInfo.textContent = 'Showing: ${searchTerm}';
+        resultsInfo.textContent = `Showing: ${searchTerm}`;
         moviesGrid.innerHTML = '<p>No movies found :(</p>';
         currentMovies = [];
     }
@@ -43,7 +43,7 @@ function displayMovies(movies){
 
         return `
             <div class="movie-card">
-                ${poster ? `<img class="movie-card__img" src="${poster}" alt="${movie.title}">` : ''}
+                ${poster ? `<img class="movie-card__img" src="${poster}" alt="${movie.Title}">` : ''}
                 <h2 class="movie-card__title">${movie.Title}</h2>
                 <p class="movie-card__year">${movie.Year}</p>
             </div>
