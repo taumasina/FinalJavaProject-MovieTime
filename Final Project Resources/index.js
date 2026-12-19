@@ -20,16 +20,15 @@ searchform.addEventListener('submit', (e) => {
 
 // fetch movies from API
 async function fetchMovies(searchTerm) {
-    showSkeletons();
 
     const res = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
-    const data = await resjson();
+    const data = await res.json();
 
     if (data.Response === 'True') {
-        currentMovies = data.search;
-        resultsInfo.textContent = 'Showing: ${searchTerm}';
+        currentMovies = data.Search;
+        resultsInfo.textContent = `Showing: ${searchTerm}`;
         sortSelect.value = 'default';
-        displayMovies(currentMovies);
+        displayMovies(movie.Title);
     } else {
         resultsInfo.textContent = 'Showing: ${searchTerm}';
         moviesGrid.innerHTML = '<p>No movies found :(</p>';
