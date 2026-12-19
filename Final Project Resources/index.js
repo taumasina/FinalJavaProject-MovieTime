@@ -52,6 +52,7 @@ function displayMovies(movies){
 
 moviesGrid.innerHTML = movieResults;
 
+}
 
 //Sort Movies
 
@@ -63,9 +64,9 @@ function sortMovies(sortType) {
     let sortedMovies = [...currentMovies];
 
     if (sortType ==='a-z') {
-        sortedMovies.sort((a, b) => a.Title.localCompare(b.Title));
+        sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
     } else if (sortType === 'z-a') {
-        sortedMovies.sort((a, b) => b.Title.localCompare(a.Title));
+        sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
     }else if (sortType === 'newest') {
         sortedMovies.sort((a, b) => Number(b.Year) - Number(a.Year));
     } else if (sortType === 'oldest') {
@@ -76,4 +77,3 @@ function sortMovies(sortType) {
 
 }
 
-}
